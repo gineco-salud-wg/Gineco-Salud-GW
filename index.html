@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="style.css">
+  <title>Landing Minimalista + Mockup Carrusel</title>
+</head>
+<body>
+  <header>
+    <div class="logo"><img src="./img/logo.png" alt="Logo"></div>
+
+    <!-- Botón hamburguesa para móvil -->
+    <button class="hamburger" id="hamburger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+
+    <nav id="nav">
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#beneficios">Beneficios</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+        <li><a href="#productos" class="btn-productos">Productos</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- CONTENEDOR PRINCIPAL -->
+  <main class="main-container">
+    
+    <!-- Sección Hero -->
+    <section id="inicio" class="hero">
+      <div class="hero__bg" id="heroBg"></div>
+      <div class="hero__veil"></div>
+
+      <div class="hero__content">
+        <h1 class="hero__title">Título impactante del Producto</h1>
+        <p class="hero__desc">Descripción breve y clara que destaque el beneficio principal.</p>
+        <div class="hero__actions" id="heroActions">
+          <!-- Botones dinámicos -->
+        </div>
+      </div>
+
+      <aside class="thumbs">
+        <button class="thumb" aria-current="true" data-img="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?q=80&w=200&auto=format&fit=crop" alt="Miniatura 1">
+        </button>
+        <button class="thumb" data-product="producto1" data-img="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1503602642458-232111445657?q=80&w=200&auto=format&fit=crop" alt="Miniatura 2">
+        </button>
+        <button class="thumb" data-product="producto2" data-img="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1526170375885-4d8ecf77b99f?q=80&w=200&auto=format&fit=crop" alt="Miniatura 3">
+        </button>
+        <button class="thumb" data-product="producto3" data-img="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?q=80&w=200&auto=format&fit=crop" alt="Miniatura 4">
+        </button>
+        <button class="thumb" data-product="producto4" data-img="https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=1600&auto=format&fit=crop">
+          <img src="https://images.unsplash.com/photo-1503264116251-35a269479413?q=80&w=200&auto=format&fit=crop" alt="Miniatura 5">
+        </button>
+      </aside>
+    </section>
+
+    <!-- Sección Beneficios -->
+    <section id="beneficios" class="beneficios">
+      <div class="beneficios-container">
+        <h2 class="beneficios-titulo">Nuestros Beneficios</h2>
+        <div class="beneficios-grid">
+          
+          <!-- Beneficio 1 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="beneficio-icono">🚀</div>
+                <h3>Prioridad</h3>
+                <p class="tap-text">Toca para girar</p>
+              </div>
+              <div class="flip-card-back">
+                <h3>Rapidez</h3>
+                <p>Recibe tu pedido en 24 horas.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beneficio 2 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="beneficio-icono">💎</div>
+                <h3>Garantizado</h3>
+                <p class="tap-text">Toca para girar</p>
+              </div>
+              <div class="flip-card-back">
+                <h3>Calidad</h3>
+                <p>Materiales de primera calidad.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beneficio 3 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="beneficio-icono">🛡️</div>
+                <h3>Garantía</h3>
+                <p class="tap-text">Toca para girar</p>
+              </div>
+              <div class="flip-card-back">
+                <h3>Garantía Extendida</h3>
+                <p>30 días de garantía.</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Beneficio 4 -->
+          <div class="flip-card">
+            <div class="flip-card-inner">
+              <div class="flip-card-front">
+                <div class="beneficio-icono">💳</div>
+                <h3>Confianza</h3>
+                <p class="tap-text">Toca para girar</p>
+              </div>
+              <div class="flip-card-back">
+                <h3>Seguridad</h3>
+                <p>Múltiples métodos de pago.</p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección FAQ -->
+    <section id="faq" class="faq">
+      <div class="faq-container">
+        <h2 class="faq-titulo">Preguntas Frecuentes</h2>
+        <div class="faq-grid">
+          
+          <!-- Pregunta 1 -->
+          <div class="faq-item">
+            <div class="faq-pregunta">
+              <h3>¿Cuánto tiempo tarda la entrega?</h3>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-respuesta">
+              <p>En Lima Metropolitana: 24-48 horas. Provincia: 3-5 días hábiles. Los envíos express tienen un costo adicional.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 2 -->
+          <div class="faq-item">
+            <div class="faq-pregunta">
+              <h3>¿Qué métodos de pago aceptan?</h3>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-respuesta">
+              <p>Aceptamos transferencias bancarias, Yape, Plin, tarjetas de crédito/débito y pago contra entrega en Lima.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 3 -->
+          <div class="faq-item">
+            <div class="faq-pregunta">
+              <h3>¿Ofrecen garantía?</h3>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-respuesta">
+              <p>Sí, todos nuestros productos tienen 30 días de garantía por defectos de fabricación. Contactarnos dentro de este periodo.</p>
+            </div>
+          </div>
+
+          <!-- Pregunta 4 -->
+          <div class="faq-item">
+            <div class="faq-pregunta">
+              <h3>¿Hacen envíos a provincia?</h3>
+              <span class="faq-icon">+</span>
+            </div>
+            <div class="faq-respuesta">
+              <p>Sí, hacemos envíos a todo el Perú a través de Olva Courier, Serpost y otras agencias. El costo varía por destino.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Sección Contacto -->
+    <section id="contacto" class="contacto">
+      <div class="contacto-container">
+        <h2 class="contacto-titulo">Contáctanos</h2>
+        <div class="contacto-grid">
+          
+          <!-- Formulario izquierda -->
+          <div class="contacto-formulario">
+            <form id="formContacto" action="https://formspree.io/f/xdklenjk" method="POST">
+              <div class="form-group">
+                <input type="text" name="nombre" placeholder="Nombre completo" required>
+              </div>
+              <div class="form-group">
+                <input type="email" name="email" placeholder="Correo electrónico" required>
+              </div>
+              <div class="form-group">
+                <select name="asunto" required>
+                  <option value="">Seleccione asunto</option>
+                  <option value="Consulta">Consulta general</option>
+                  <option value="Pedido">Realizar pedido</option>
+                  <option value="Soporte">Soporte técnico</option>
+                  <option value="Garantía">Reclamo de garantía</option>
+                  <option value="Otro">Otro asunto</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <textarea name="mensaje" placeholder="¿Cómo podemos ayudarte?" rows="5" required></textarea>
+              </div>
+              <button type="submit" class="btn-enviar">Enviar mensaje</button>
+            </form>
+          </div>
+
+          <!-- Información derecha -->
+          <div class="contacto-info">
+            <div class="horario">
+              <h3>Horario de atención</h3>
+              <p>Lunes a Viernes: 9:00 AM - 7:00 PM</p>
+              <p>Sábados: 9:00 AM - 2:00 PM</p>
+              <p>Domingos: Cerrado</p>
+            </div>
+            
+            <div class="conocenos">
+              <h3>Conócenos</h3>
+              <p>Somos una empresa dedicada a brindarte los mejores productos con calidad garantizada y servicio post-venta excepcional. Tu satisfacción es nuestra prioridad.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <div class="footer-container">
+        <div class="footer-grid">
+          
+          <!-- Columna 1 -->
+          <div class="footer-col">
+            <img src="./img/logo.png" alt="Logo" class="footer-logo">
+            <p>correo@empresa.com</p>
+            <div class="footer-social">
+              <a href="#" class="social-link">Facebook</a>
+              <a href="#" class="social-link">Correo</a>
+              <a href="#" class="social-link">WhatsApp</a>
+            </div>
+          </div>
+
+          <!-- Columna 2 -->
+          <div class="footer-col">
+            <h4>Envíos rápidos</h4>
+            <p>Envío a todo el Perú</p>
+            <p>Despacho 24H - 48H</p>
+            <p>Entrega garantizada</p>
+          </div>
+
+          <!-- Columna 3 -->
+          <div class="footer-col">
+            <div class="pago-seguro">
+              <img src="./img/logo-yape.jpg" alt="Yape" class="yape-logo">
+              <p>Pago Seguro</p>
+              <p>Tienda distribuidor de confianza</p>
+            </div>
+          </div>
+
+        </div>
+        
+        <!-- Copyright -->
+        <div class="footer-copyright">
+          <p>© 2025 Nombre de la Empresa. Todos los derechos reservados.</p>
+        </div>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Modal de pedido (fuera del main container) -->
+  <div id="pedidoModal" class="modal">
+    <div class="modal-content">
+      <span class="close">&times;</span>
+      <h2>¡Estás a un paso de tu pedido!</h2>
+      <form id="pedidoForm">
+        <div class="form-group">
+          <label for="nombre">Nombre completo</label>
+          <input type="text" id="nombre" required>
+        </div>
+        <div class="form-group">
+          <label for="celular">Celular</label>
+          <input type="tel" id="celular" inputmode="numeric" pattern="[9][0-9]{8}" maxlength="9" placeholder="Ejemplo: 930281471" required>
+        </div>
+        <div class="form-group">
+          <label for="cantidad">Cantidad</label>
+          <input type="text" id="cantidad" value="1" required disabled>
+        </div>
+        <div class="form-group">
+          <label for="monto">Monto a pagar</label>
+          <input type="text" id="monto" readonly disabled>
+        </div>
+        <div class="form-group">
+          <label for="recojo">Punto de recojo</label>
+          <select id="recojo" required>
+            <option value="">Seleccione</option>
+            <option value="Estación Gamarra">Estación Gamarra</option>
+            <option value="Parque Canepa">Parque Canepa</option>
+            <option value="MALL GAMA">MALL GAMA</option>
+            <option value="Courier">Courier</option>
+          </select>
+        </div>
+        <div id="courierOptions" class="form-group hidden">
+          <label for="agencia">Agencia</label>
+          <select id="agencia">
+            <option value="">Seleccione agencia</option>
+            <option value="Olva Courier">Olva Courier</option>
+            <option value="Serpost">Serpost</option>
+            <option value="DHL">DHL</option>
+            <option value="Cruz del Sur">Cruz del Sur</option>
+            <option value="Otra">Otra</option>
+          </select>
+          <label for="departamento">Departamento</label>
+          <select id="departamento">
+            <option value="">Seleccione departamento</option>
+            <option value="Amazonas">Amazonas</option>
+            <option value="Áncash">Áncash</option>
+            <option value="Apurímac">Apurímac</option>
+            <option value="Arequipa">Arequipa</option>
+            <option value="Ayacucho">Ayacucho</option>
+            <option value="Cajamarca">Cajamarca</option>
+            <option value="Callao">Callao</option>
+            <option value="Cusco">Cusco</option>
+            <option value="Huancavelica">Huancavelica</option>
+            <option value="Huánuco">Huánuco</option>
+            <option value="Ica">Ica</option>
+            <option value="Junín">Junín</option>
+            <option value="La Libertad">La Libertad</option>
+            <option value="Lambayeque">Lambayeque</option>
+            <option value="Lima">Lima</option>
+            <option value="Loreto">Loreto</option>
+            <option value="Madre de Dios">Madre de Dios</option>
+            <option value="Moquegua">Moquegua</option>
+            <option value="Pasco">Pasco</option>
+            <option value="Piura">Piura</option>
+            <option value="Puno">Puno</option>
+            <option value="San Martín">San Martín</option>
+            <option value="Tacna">Tacna</option>
+            <option value="Tumbes">Tumbes</option>
+            <option value="Ucayali">Ucayali</option>
+          </select>
+        </div>
+        <button type="button" id="enviarWhatsApp" class="btn-whatsapp">Enviar pedido por WhatsApp</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="./script.js"></script>
+</body>
+</html>
