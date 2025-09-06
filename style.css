@@ -1,10 +1,12 @@
-  :root {
-    --color-primary: #ff6fa2;
-    --color-bg: #fff;
-    --color-text: #333;
-    --font-main: 'Poppins', sans-serif;
-  }
+/* ===== VARIABLES GLOBALES ===== */
+:root {
+  --color-primary: #ff6fa2;
+  --color-bg: #fff;
+  --color-text: #333;
+  --font-main: 'Poppins', sans-serif;
+}
 
+/* ===== RESET Y ESTILOS BASE ===== */
 * {
   margin: 0;
   padding: 0;
@@ -18,13 +20,79 @@ body {
   line-height: 1.6;
   overflow-x: hidden;
 }
+
 img {
   max-width: 100%;
   display: block;
 }
+
 a {
   text-decoration: none;
   color: inherit;
+}
+
+/* ===== ANIMACIONES ===== */
+@keyframes heartbeat {
+  0%, 100% { transform: scale(1); }
+  25% { transform: scale(1.1); }
+  50% { transform: scale(0.95); }
+  75% { transform: scale(1.05); }
+}
+
+@keyframes menuIn {
+  from {
+    opacity: 0;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeUp {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== HEADER Y NAVEGACIÓN ===== */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: #fff;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 2rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, .05);
+  z-index: 1000;
+}
+
+.logo img {
+  height: 50px;
+}
+
+nav ul {
+  display: flex;
+  gap: 1rem;
+  list-style: none;
+}
+
+nav a {
+  color: var(--color-text);
+  font-weight: 500;
+}
+
+.btn-productos {
+  background: var(--color-primary);
+  color: #fff;
+  padding: .5rem 1rem;
+  border-radius: 2rem;
+  animation: heartbeat 1.5s infinite;
 }
 
 /* Menú hamburguesa */
@@ -45,48 +113,7 @@ a {
   transition: 0.3s;
 }
 
-/* Header */
-header {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 100%;
-  background: #fff;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 1rem 2rem;
-  box-shadow: 0 2px 4px rgba(0, 0, 0, .05);
-  z-index: 1000;
-}
-.logo img {
-  height: 50px; /*Cambios Rodry*/
-}
-nav ul {
-  display: flex;
-  gap: 1rem;
-  list-style: none;
-}
-nav a {
-  color: var(--color-text);
-  font-weight: 500;
-}
-.btn-productos {
-  background: var(--color-primary);
-  color: #fff;
-  padding: .5rem 1rem;
-  border-radius: 2rem;
-  animation: heartbeat 1.5s infinite;
-}
-
-@keyframes heartbeat {
-  0%,100%{transform:scale(1);}
-  25%{transform:scale(1.1);}
-  50%{transform:scale(0.95);}
-  75%{transform:scale(1.05);}
-}
-
-/* Hero */
+/* ===== HERO SECTION ===== */
 .hero {
   position: relative;
   min-height: 100svh;
@@ -94,6 +121,7 @@ nav a {
   align-items: center;
   overflow: hidden;
 }
+
 .hero__bg {
   position: absolute;
   top: 0;
@@ -105,6 +133,7 @@ nav a {
   z-index: -2;
   transition: background-image .5s ease;
 }
+
 .hero__veil {
   position: absolute;
   top: 0;
@@ -114,12 +143,14 @@ nav a {
   background: rgba(0, 0, 0, 0.3);
   z-index: -1;
 }
+
 .hero__content {
   padding: 2rem;
   text-align: left;
   color: #fff;
   max-width: 600px;
 }
+
 .hero__title {
   font-size: 2rem;
   font-weight: 700;
@@ -128,6 +159,7 @@ nav a {
   transform: translateY(20px);
   animation: fadeUp 1s forwards .2s;
 }
+
 .hero__desc {
   font-size: 1.1rem;
   margin-bottom: 1.5rem;
@@ -135,6 +167,7 @@ nav a {
   transform: translateY(20px);
   animation: fadeUp 1s forwards .4s;
 }
+
 .hero__actions {
   display: flex;
   gap: .8rem;
@@ -146,6 +179,7 @@ nav a {
   flex-wrap: wrap;
 }
 
+/* ===== BOTONES Y CONTROLES ===== */
 .btn {
   padding: .7rem 1.2rem;
   font-weight: 600;
@@ -153,13 +187,14 @@ nav a {
   cursor: pointer;
   height: 44px;
 }
+
 .btn-secondary {
   background: #fff;
   color: var(--color-primary);
   border-radius: 2rem;
 }
 
-/* Diseño unificado para Comprar + Flecha (bloque) */
+/* Grupo de botones Comprar + Dropdown */
 .btn-group {
   display: flex;
   align-items: center;
@@ -168,6 +203,7 @@ nav a {
   border-radius: 2rem;
   overflow: visible;
 }
+
 .btn-group .btn-primary {
   background: #ccc;
   color: #666;
@@ -176,6 +212,7 @@ nav a {
   height: 44px;
   padding: .7rem 1rem;
 }
+
 .btn-group .btn-dropdown {
   background: #ccc;
   color: #666;
@@ -189,44 +226,21 @@ nav a {
   min-width: 44px;
   height: 44px;
 }
-.btn-group .btn-dropdown svg{
+
+.btn-group .btn-dropdown svg {
   width: 18px;
   height: 18px;
 }
 
-/* Estado habilitado (se aplicará en JS al seleccionar) */
-.btn-group.active .btn-primary, .btn-group.active .btn-dropdown {
+/* Estado activo para botones */
+.btn-group.active .btn-primary, 
+.btn-group.active .btn-dropdown {
   background: var(--color-primary);
   color: #fff;
   border-color: transparent;
 }
 
-.dropdown-menu {
-position: absolute;
-top: 100%;
-left: 0;
-background: rgba(255,255,255,0.95); /* semitransparente */
-border: 1px solid var(--color-principal);
-border-radius: 10px;
-padding: 8px 0;
-max-height: 200px;    /* se asegura que entren todas las opciones */
-overflow-y: auto;     /* scroll interno si hay muchas */
-box-shadow: 0 6px 12px rgba(0,0,0,0.2);
-z-index: 10;
-}
-
-.dropdown-menu li {
-padding: 6px 16px;
-cursor: pointer;
-}
-
-.dropdown-menu li:hover {
-background: var(--color-principal);
-color: #fff;
-}
-
-
-/* Dropdown flotante precios */
+/* Menú de precios desplegable */
 .price-menu {
   position: absolute;
   top: calc(100% + 8px);
@@ -240,10 +254,12 @@ color: #fff;
   display: none;
   z-index: 50;
 }
+
 .price-menu.open {
   display: block;
   animation: menuIn .18s ease-out;
 }
+
 .price-menu__item {
   display: block;
   width: 100%;
@@ -256,23 +272,12 @@ color: #fff;
   font: inherit;
   color: var(--color-text);
 }
+
 .price-menu__item:hover {
   background: #f5f5f5;
 }
 
-@keyframes menuIn {
-  from {
-    opacity: 0;
-    transform: translateY(-6px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-@keyframes fadeUp { to {opacity:1;transform:translateY(0);} }
-
-/* Thumbs estilo cartas casino */
+/* ===== THUMBNAILS (MINIATURAS) ===== */
 .thumbs {
   position: absolute;
   top: 50%;
@@ -284,6 +289,7 @@ color: #fff;
   overflow: visible;
   padding-right: 20px;
 }
+
 .thumb {
   border: none;
   padding: 0;
@@ -292,6 +298,7 @@ color: #fff;
   position: relative;
   z-index: 2;
 }
+
 .thumb img {
   width: 150px;
   height: 250px;
@@ -301,33 +308,18 @@ color: #fff;
   box-shadow: 0 2px 6px rgba(0, 0, 0, .3);
   transition: transform .28s, border-color .28s;
 }
+
 .thumb[aria-current="true"] img {
   border-color: var(--color-primary);
   transform: translateY(-18px);
   z-index: 4;
-} /* carta activa más arriba */
+}
+
 .thumb:not(:first-child) {
   margin-left: -34px;
-} /* superposición estilo cartas casino */
-
-.thumbnail {
-width: 120px;         /* más estrechas */
-height: 180px;        /* más altas */
-margin-right: -40px;  /* se superponen como cartas */
-border: 3px solid var(--color-principal);
-border-radius: 12px;
-object-fit: cover;
-transition: transform 0.3s, box-shadow 0.3s;
-z-index: 1;
 }
 
-.thumbnail:hover {
-transform: translateY(-15px) scale(1.05);
-box-shadow: 0 12px 24px rgba(0,0,0,0.25);
-z-index: 2;
-}
-
-/* Modal mejorado */
+/* ===== MODALES ===== */
 .modal {
   display: none;
   position: fixed;
@@ -352,7 +344,7 @@ z-index: 2;
   box-shadow: 0 5px 30px rgba(0, 0, 0, 0.3);
 }
 
-.modal h2{
+.modal h2 {
   padding: 3px;
 }
 
@@ -372,6 +364,7 @@ z-index: 2;
   color: #000;
 }
 
+/* Formularios */
 .form-group {
   margin-bottom: 1.2rem;
 }
@@ -404,6 +397,7 @@ z-index: 2;
   display: none;
 }
 
+/* Botón de WhatsApp */
 .btn-whatsapp {
   background-color: #25D366;
   color: white;
@@ -422,7 +416,7 @@ z-index: 2;
   background-color: #128C7E;
 }
 
-/* Estilo para campo inválido */
+/* Validación de campos */
 #celular:invalid {
   border-color: #ff4444;
 }
@@ -432,7 +426,6 @@ z-index: 2;
 }
 
 /* ===== SECCIÓN BENEFICIOS ===== */
-/* ===== FLIP CARD EFFECT ===== */
 .beneficios {
   padding: 4rem 1rem;
   background: #f8f9fa;
@@ -451,20 +444,20 @@ z-index: 2;
   font-weight: 700;
 }
 
-/* GRID PRINCIPAL - 2 COLUMNAS PARA DESKTOP */
 .beneficios-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr); /* 2 columnas siempre */
+  grid-template-columns: repeat(2, 1fr);
   gap: 1.5rem;
   padding: 0 1rem;
 }
 
-/* ===== FLIP CARD EFFECT ===== */
+/* Tarjetas con efecto flip */
 .flip-card {
   perspective: 1000px;
   height: 180px;
   cursor: pointer;
-  max-width: 100%; /* Ocupa todo el ancho disponible */
+  max-width: 100%;
+  animation: heartbeat 3s infinite;
 }
 
 .flip-card-inner {
@@ -525,16 +518,6 @@ z-index: 2;
   font-size: 1.1rem;
   margin-bottom: 0.4rem;
   text-align: center;
-}
-
-/* Animación de latido */
-@keyframes heartbeat {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.02); }
-}
-
-.flip-card {
-  animation: heartbeat 3s infinite;
 }
 
 .tap-text {
@@ -624,7 +607,7 @@ z-index: 2;
   border-top: 1px solid #f1f1f1;
 }
 
-/* Estado activo */
+/* Estado activo para FAQ */
 .faq-item.active .faq-icon {
   transform: rotate(45deg);
 }
@@ -767,7 +750,7 @@ z-index: 2;
   display: block;
   margin: 0 auto 1rem auto;
   height: 100px;
-  width: auto; /* Mantiene la proporción */
+  width: auto;
 }
 
 .footer-social {
@@ -799,10 +782,10 @@ z-index: 2;
 }
 
 .yape-logo {
-  display: block;        /* Necesario para que margin:auto funcione */
-  width: 100px;           /* Ancho */
-  height: 100px;          /* Alto */
-  margin: 0 auto 1rem auto; /* Centrado: 0 arriba, auto laterales, 1rem abajo */
+  display: block;
+  width: 100px;
+  height: 100px;
+  margin: 0 auto 1rem auto;
   border-radius: 15px;
   object-fit: cover;
 }
@@ -818,7 +801,7 @@ z-index: 2;
 
 .pago-seguro p:first-of-type {
   font-weight: 600;
-  color: #00c853; /* Verde similar al de Yape */
+  color: #00c853;
   margin-top: 0.5rem;
 }
 
@@ -833,10 +816,68 @@ z-index: 2;
   opacity: 0.8;
 }
 
-/* ===== RESPONSIVE GENERAL ===== */
+/* ===== MODAL PRODUCTOS ===== */
+#productosModal .modal-content {
+  max-width: 1200px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
 
-/* Header y Navegación */
+.productos-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+  margin-top: 2rem;
+}
+
+.producto-card {
+  background: white;
+  padding: 1rem;
+  border-radius: 10px;
+  text-align: center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+}
+
+.producto-card video {
+  width: 70%;
+  height: 120px;
+  border-radius: 10px;
+  margin: 0.5rem 0;
+  background: #000;
+  border: 2px solid #ff6fa2;
+  object-fit: cover;
+}
+
+/* Reproducción automática */
+.producto-card video[autoplay] {
+  border: 2px solid #ff6fa2;
+}
+
+.producto-actions {
+  display: flex;
+  gap: 0.3rem;
+  align-items: center;
+  margin-top: 0.5rem;
+}
+
+.btn-ver {
+  background: #ff6fa2;
+  color: white;
+  border: none;
+  padding: 0.4rem 0.8rem;
+  border-radius: 15px;
+  font-size: 0.8rem;
+  flex: 1;
+}
+
+.producto-card .btn-group {
+  display: flex;
+  flex: 2;
+}
+
+/* ===== RESPONSIVE DESIGN ===== */
 @media (max-width: 768px) {
+  /* Header y navegación móvil */
   .hamburger {
     display: flex;
   }
@@ -864,10 +905,8 @@ z-index: 2;
   nav li {
     margin: 15px 0;
   }
-}
-
-/* Hero Section */
-@media (min-width: 768px) {
+  
+  /* Hero section móvil */
   .hero__title {
     font-size: 3rem;
   }
@@ -875,10 +914,8 @@ z-index: 2;
   .hero__desc {
     font-size: 1.25rem;
   }
-}
-
-/* Miniaturas (Thumbs) */
-@media (max-width: 768px) {
+  
+  /* Thumbs móvil */
   .price-menu {
     bottom: calc(100% + 10px);
     top: auto;
@@ -924,41 +961,8 @@ z-index: 2;
   .thumb[aria-current="true"] img {
     transform: translateY(-10px);
   }
-}
-
-@media (min-width: 769px) {
-  .price-menu {
-    top: calc(100% + 8px);
-    bottom: auto;
-  }
-}
-
-@media (max-width: 375px) {
-  .thumbs {
-    bottom: 15px;
-  }
   
-  .thumb img {
-    width: 55px;
-    height: 78px;
-  }
-  
-  .thumb:not(:first-child) {
-    margin-left: -12px;
-  }
-}
-
-/* Botones */
-@media (max-width: 320px) {
-  .btn {
-    padding: 0.5rem 0.6rem;
-    font-size: 0.7rem;
-    height: 36px;
-  }
-}
-
-/* Beneficios y Flip Cards */
-@media (max-width: 768px) {
+  /* Beneficios móvil */
   .beneficios {
     padding: 3rem 1rem;
   }
@@ -1011,95 +1015,7 @@ z-index: 2;
     margin-top: 0.6rem;
   }
   
-  .beneficio-card {
-    padding: 1.5rem;
-  }
-  
-  @keyframes pulse-mobile {
-    0% { transform: scale(1); }
-    50% { transform: scale(1.02); }
-    100% { transform: scale(1); }
-  }
-  
-  .flip-card:not(.flipped) {
-    animation: pulse-mobile 2s infinite, heartbeat 3s infinite;
-  }
-}
-
-@media (min-width: 769px) {
-  .beneficios-grid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-  
-  .flip-card {
-    height: 170px;
-  }
-  
-  .tap-text {
-    display: none;
-  }
-  
-  .flip-card:hover .tap-text {
-    display: block;
-  }
-}
-
-@media (min-width: 1024px) {
-  .beneficios-grid {
-    gap: 1.8rem;
-  }
-
-  .flip-card {
-    height: 175px;
-  }
-}
-
-@media (min-width: 1440px) {
-  .beneficios {
-    padding: 6rem 2rem;
-  }
-
-  .beneficios-grid {
-    gap: 2.2rem;
-  }
-  
-  .flip-card {
-    height: 190px;
-  }
-  
-  .flip-card-front, .flip-card-back {
-    padding: 1.6rem;
-  }
-  
-  .flip-card-back h3 {
-    font-size: 1.3rem;
-  }
-  
-  .flip-card-back p {
-    font-size: 0.9rem;
-  }
-}
-
-@media (min-width: 2560px) {
-  .beneficios {
-    padding: 8rem 4rem;
-  }
-  
-  .beneficios-titulo {
-    font-size: 3rem;
-  }
-  
-  .beneficio-card {
-    padding: 3rem 2rem;
-  }
-  
-  .beneficio-icono {
-    font-size: 4rem;
-  }
-}
-
-/* FAQ Section */
-@media (max-width: 768px) {
+  /* FAQ móvil */
   .faq {
     padding: 3rem 1rem;
   }
@@ -1126,10 +1042,8 @@ z-index: 2;
     padding: 1.2rem 0;
     font-size: 0.9rem;
   }
-}
-
-/* Contacto Section */
-@media (max-width: 768px) {
+  
+  /* Contacto móvil */
   .contacto-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
@@ -1145,18 +1059,150 @@ z-index: 2;
     width: 70px;
     height: 70px;
   }
-}
-
-/* Footer */
-@media (max-width: 768px) {
+  
+  /* Footer móvil */
   .footer-grid {
     grid-template-columns: 1fr;
     gap: 2rem;
   }
+  
+  /* Productos móvil */
+  .productos-grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .producto-actions {
+    flex-direction: column;
+  }
+  
+  .btn-ver, .btn-group {
+    width: 100%;
+  }
+  
+  /* Botones móvil */
+  .btn {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.7rem;
+    height: 36px;
+  }
 }
 
-/* Modal */
+@media (min-width: 769px) {
+  /* Menú de precios desktop */
+  .price-menu {
+    top: calc(100% + 8px);
+    bottom: auto;
+  }
+  
+  /* Beneficios desktop */
+  .beneficios-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  
+  .flip-card {
+    height: 170px;
+  }
+  
+  .tap-text {
+    display: none;
+  }
+  
+  .flip-card:hover .tap-text {
+    display: block;
+  }
+}
+
+@media (max-width: 375px) {
+  /* Ajustes para pantallas muy pequeñas */
+  .thumbs {
+    bottom: 15px;
+  }
+  
+  .thumb img {
+    width: 55px;
+    height: 78px;
+  }
+  
+  .thumb:not(:first-child) {
+    margin-left: -12px;
+  }
+}
+
+@media (max-width: 320px) {
+  /* Ajustes para dispositivos muy pequeños */
+  .btn {
+    padding: 0.5rem 0.6rem;
+    font-size: 0.7rem;
+    height: 36px;
+  }
+}
+
+@media (max-width: 1024px) {
+  /* Tablets y pantallas medianas */
+  .productos-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 1024px) {
+  /* Desktop grande */
+  .beneficios-grid {
+    gap: 1.8rem;
+  }
+
+  .flip-card {
+    height: 175px;
+  }
+}
+
+@media (min-width: 1440px) {
+  /* Pantallas grandes */
+  .beneficios {
+    padding: 6rem 2rem;
+  }
+
+  .beneficios-grid {
+    gap: 2.2rem;
+  }
+  
+  .flip-card {
+    height: 190px;
+  }
+  
+  .flip-card-front, .flip-card-back {
+    padding: 1.6rem;
+  }
+  
+  .flip-card-back h3 {
+    font-size: 1.3rem;
+  }
+  
+  .flip-card-back p {
+    font-size: 0.9rem;
+  }
+}
+
+@media (min-width: 2560px) {
+  /* Pantallas 4K */
+  .beneficios {
+    padding: 8rem 4rem;
+  }
+  
+  .beneficios-titulo {
+    font-size: 3rem;
+  }
+  
+  .beneficio-card {
+    padding: 3rem 2rem;
+  }
+  
+  .beneficio-icono {
+    font-size: 4rem;
+  }
+}
+
 @media (max-width: 600px) {
+  /* Ajustes para modales en móviles */
   .modal-content {
     margin: 5% auto;
     padding: 20px;
@@ -1166,5 +1212,27 @@ z-index: 2;
   .form-group input,
   .form-group select {
     padding: 10px;
+  }
+}
+
+/* Para móvil - botones en misma línea */
+@media (max-width: 768px) {
+  .producto-actions {
+    flex-direction: row;
+    gap: 0.2rem;
+    padding-left: 15%;
+  }
+  
+  .btn-ver {
+    flex: 1;
+    min-width: 60px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    padding: 1rem 0.3rem;
+  }
+  
+  .producto-card .btn-group {
+    flex: 2;
+    min-width: 100px;
   }
 }
